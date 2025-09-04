@@ -1,0 +1,391 @@
+/* Global Reset and Box Sizing */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    --sunflower-yellow: #FFDA03;
+    --sunflower-yellow-deep: #FFC107;
+    --leaf-green: #6B8E23;
+    /* Olive Drab */
+    --leaf-green-light: #90EE90;
+    /* Light Green */
+    --sky-blue: #ADD8E6;
+    /* Light Blue */
+    --earth-brown: #8B4513;
+    /* Saddle Brown */
+    --cream-bg: #FFF8DC;
+    /* Cornsilk */
+    --text-dark: #5D4037;
+    /* Darker Brown for text */
+    --text-light: #FFFFFF;
+    --white: #FFFFFF;
+    --subtle-gray: #f4f4f4;
+}
+
+body {
+    margin: 0;
+    font-family: 'Open Sans', sans-serif;
+    color: var(--text-dark);
+    background-color: var(--cream-bg);
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+/* Sections, Header, Footer General Styling & Animation */
+header.hero,
+section,
+footer {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    position: relative;
+    opacity: 0;
+    /* Initial state for animation */
+    transform: translateY(30px);
+    /* Initial state for animation */
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* Class added by JS for fade-in animation */
+header.hero.visible,
+section.visible,
+footer.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hero Section Specifics */
+header.hero {
+    background:
+        linear-gradient(rgba(255, 248, 220, 0.3), rgba(255, 248, 220, 0.5)),
+        /* === REPLACE WITH YOUR CHOSEN SUNFLOWER IMAGE URL, e.g., hero.png === */
+        url('hero.png') no-repeat center center/cover;
+    border-bottom: none;
+    color: var(--text-dark);
+}
+
+header.hero h1 {
+    font-size: 3.8em;
+    color: var(--earth-brown);
+    text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.5);
+}
+
+header.hero h1 .script-font {
+    color: var(--sunflower-yellow-deep);
+    font-size: 1.2em;
+    text-shadow: 1px 1px 2px rgba(139, 69, 19, 0.4);
+}
+
+header.hero p {
+    font-size: 1.4em;
+    color: var(--leaf-green);
+    font-weight: 400;
+    background-color: rgba(255, 248, 220, 0.3);
+    padding: 5px 10px;
+    border-radius: 5px;
+    display: inline-block;
+}
+
+/* Specific Backgrounds & Borders for Sections */
+section {
+    border-bottom: 2px dashed var(--leaf-green-light);
+}
+
+section:nth-of-type(even) {
+    background-color: var(--white);
+}
+
+section:nth-of-type(odd) {
+    background-color: var(--subtle-gray);
+}
+
+
+/* Typography - General for Sections (excluding Hero specific overrides) */
+h1,
+/* General H1 (not in Hero) */
+h2,
+h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--leaf-green);
+    margin-bottom: 20px;
+}
+
+h1 {
+    /* General H1 outside hero */
+    font-size: 3.2em;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    font-size: 2.6em;
+}
+
+h3 {
+    /* General H3 - bloom-card h4 overrides this for kids' names */
+    font-size: 1.8em;
+    color: var(--sunflower-yellow-deep);
+}
+
+p {
+    /* General paragraph styling */
+    font-size: 1.1em;
+    line-height: 1.7;
+    color: var(--text-dark);
+    max-width: 700px;
+    /* Default max width for paragraphs */
+    margin-left: auto;
+    /* Center paragraphs that are narrower than container */
+    margin-right: auto;
+    margin-bottom: 20px;
+}
+
+.script-font {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.8em;
+    color: var(--sunflower-yellow-deep);
+    margin: 5px 0;
+    text-shadow: 1px 1px 2px rgba(139, 69, 19, 0.3);
+}
+
+/* "Our Story" Section - Early Us Image */
+.early-us {
+    display: block;
+    width: 100%;
+    /* Make it responsive within its container */
+    max-width: 400px;
+    /* Max size for the image */
+    height: auto;
+    /* Maintain aspect ratio */
+    border-radius: 15px;
+    /* Soften corners */
+    margin: 0 auto 25px auto;
+    /* Center it and add space below */
+    border: 4px solid var(--leaf-green-light);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    object-fit: cover;
+}
+
+
+/* "Our Garden" Section - Bloom Cards */
+.bloom-intro,
+.bloom-outro {
+    max-width: 860px;
+    /* Match visual width of two cards better */
+    /* margin-left/right: auto and text-align: center are inherited or already set by general p and .container */
+}
+
+.bloom-intro {
+    margin-bottom: 25px;
+    /* Space before the cards */
+}
+
+.bloom-outro {
+    margin-top: 30px;
+    /* Space after the cards */
+    font-style: italic;
+    color: var(--leaf-green);
+}
+
+.bloom-section {
+    display: flex;
+    justify-content: space-around;
+    align-items: stretch;
+    flex-wrap: wrap;
+    margin-top: 30px;
+    width: 100%;
+}
+
+.child-photo {
+    display: block;
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 5px auto 20px auto;
+    border: 3px solid var(--leaf-green-light);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.bloom-card {
+    background-color: var(--white);
+    border: 2px solid var(--leaf-green-light);
+    border-radius: 15px;
+    padding: 20px;
+    margin: 15px;
+    width: calc(50% - 30px);
+    min-width: 280px;
+    box-shadow: 0 4px 12px rgba(107, 142, 35, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+.bloom-card:before {
+    content: '🌻';
+    font-size: 2.5em;
+    color: var(--sunflower-yellow);
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    z-index: 1;
+}
+
+.bloom-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 6px 18px rgba(107, 142, 35, 0.25);
+}
+
+.bloom-card h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--leaf-green);
+    font-size: 1.7em;
+    margin-top: 0;
+    /* Space now handled by child-photo margin-bottom */
+    margin-bottom: 10px;
+}
+
+.bloom-card p {
+    font-size: 0.95em;
+    color: var(--text-dark);
+    flex-grow: 1;
+    line-height: 1.6;
+    margin: 0 5px;
+    /* No top/bottom margin, small side margin for breathing room if text is wide */
+    max-width: 100%;
+    /* Ensure it doesn't exceed card width */
+}
+
+/* Footer Specifics */
+footer {
+    background-color: var(--leaf-green);
+    color: var(--cream-bg);
+    border-bottom: none;
+}
+
+.final-message {
+    font-size: 1.6em;
+    color: var(--sunflower-yellow);
+    font-weight: bold;
+}
+
+footer p {
+    margin: 0;
+    font-size: 1.1em;
+    color: var(--cream-bg);
+}
+
+footer .script-font {
+    color: var(--sunflower-yellow);
+    font-size: 2.5em;
+}
+
+.heart {
+    color: var(--sunflower-yellow-deep);
+    font-size: 1.5em;
+    animation: pulse-sun 1.5s infinite;
+}
+
+@keyframes pulse-sun {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    header.hero h1 {
+        font-size: 2.8em;
+    }
+
+    header.hero p {
+        font-size: 1.1em;
+    }
+
+    h1 {
+        font-size: 2.5em;
+    }
+
+    h2 {
+        font-size: 2em;
+    }
+
+    p {
+        font-size: 1em;
+    }
+
+    header.hero,
+    section,
+    footer {
+        min-height: auto;
+        padding: 35px 15px;
+    }
+
+    header.hero {
+        min-height: 65vh;
+    }
+
+    .early-us {
+        max-width: 90%;
+        /* Allow it to be wider on mobile if needed */
+    }
+
+    .child-photo {
+        /* Specific rule from user's provided CSS for mobile image in bloom-card */
+        width: 100px;
+        /* User had 120px, let's make it a bit smaller for mobile cards */
+        height: 100px;
+        margin-bottom: 15px;
+        /* User had this */
+        /* border: 4px solid var(--leaf-green-light); User had this, but desktop is 3px. Keep consistent or override. Let's use 3px. */
+    }
+
+    /* Removed .bloom-card img rule as .child-photo is more specific and already styled */
+
+    .bloom-intro,
+    .bloom-outro {
+        /* User provided these in mobile, good to keep */
+        max-width: 100%;
+        /* Let them span full width on mobile */
+        margin-bottom: 20px;
+        /* User had this for bloom-intro */
+        margin-top: 20px;
+        /* Consistent margin for bloom-outro */
+    }
+
+    .bloom-card {
+        width: calc(100% - 30px);
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .bloom-card h4 {
+        font-size: 1.5em;
+    }
+}

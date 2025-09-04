@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, My Sunshine Amanda!</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Open+Sans:wght@300;400&family=Dancing+Script:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+
+<body>
+
+    <header class="hero">
+        <div class="container">
+            <!-- Removed extra img tag, assuming hero.png in CSS is the background -->
+            <h1>Happy Birthday, My love <span class="script-font">Amanda</span>!</h1>
+            <p>You are the sunshine that brightens all our days.</p>
+        </div> <!-- Correctly closed container div -->
+    </header>
+
+    <section id="our-story">
+        <div class="container">
+            <h2>When Our Paths Blossomed</h2>
+            <!-- early-us.png image is here, styled by .early-us in CSS -->
+            <img src="early-us.png" alt="Photo of Josh and Amanda" class="early-us">
+            <p>
+                The moment that we met on a website like this, our connection was instant. We grew closer with every
+                passing day,
+                and with each shared laugh, new adventure, and late night conversations spanning hours, our love
+                blossomed
+                into something truly beautiful. It was as if the universe conspired to bring us together, and I am
+                forever
+                grateful for that.
+            </p>
+        </div>
+    </section>
+
+    <section id="our-garden">
+        <div class="container">
+            <h2>Our Beautiful Family Garden</h2>
+
+            <p class="bloom-intro">
+                Before we found each other, we each nurtured our own precious blooms, tending to them with love and
+                care.
+                And as our lives joined, our garden grew, becoming more vibrant and full of life with every passing
+                season.
+            </p>
+            <div class="bloom-section">
+                <div class="bloom-card">
+                    <img src="Leighton.png" alt="Photo of Leighton" class="child-photo">
+                    <h4>Leighton</h4>
+                    <p>The first to bloom, and a spunky and intelligent one is she. With curiosity and love in her
+                        heart, she leads her brothers with love.
+                    </p>
+                </div>
+                <div class="bloom-card">
+                    <img src="Lorenzo.png" alt="Photo of Lorenzo" class="child-photo">
+                    <h4>Lorenzo</h4>
+                    <p>A bonus bloom who shines bright and loves deep. With a loving hand, he cares and nurtures his
+                        family so that he can see them shine.</p>
+                </div>
+                <div class="bloom-card">
+                    <img src="Wesley.png" alt="Photo of Wesley" class="child-photo">
+                    <h4>Wesley</h4>
+                    <p>A rainbow after the showers, this flower shines bright and reaches towards the sky. After every
+                        shower comes a sweet and loving embrace for mommy.</p>
+                </div>
+                <div class="bloom-card">
+                    <img src="Cash.png" alt="Photo of Cash" class="child-photo">
+                    <h4>Cash</h4>
+                    <p>And together, we welcomed our newest little sprout, Cash, a beautiful symbol of our combined
+                        love, nurtured by all of us, and already bringing so much happiness to our family garden.</p>
+                </div>
+            </div>
+            <p class="bloom-outro">
+                Leighton, Lorenzo, Wesley, and Cash, each a unique and precious flower in our family garden.
+                Together, we create the most wonderful bouquet of love and happiness.
+            </p>
+        </div>
+    </section>
+
+    <section id="to-amanda">
+        <div class="container">
+            <h2>Amanda, <span class="script-font">My Sunshine</span></h2>
+            <p>
+                My amazing Amanda, you are the sunshine that nurtures every single bloom in our garden.
+                Your warmth, your light, your unwavering love helps us all grow stronger and brighter every day.
+                The way you've lovingly tended to Leighton, and how you shower Lorenzo, Wesley, and little Cash
+                with such affection and care it fills my heart with immense gratitude and love.
+            </p>
+            <p>
+                Your radiant smile, your gentle strength, your boundless kindness... these are the rays of sunshine
+                that make our life together so beautiful. Thank you for being the incredible woman you are,
+                for cultivating this amazing family with me, and for making every day feel warm and bright.
+            </p>
+            <p class="script-font" style="font-size: 2.2em; color: var(--earth-brown);">You make my world bloom.</p>
+        </div>
+    </section>
+
+    <section id="our-future">
+        <div class="container">
+            <h2>Our Future in Full Bloom</h2>
+            <p>
+                Looking at our beautiful, thriving garden, I see a future filled with endless sunshine,
+                abundant growth, and seasons of joy yet to unfold. With you, my amazing Amanda, and our four
+                wonderful blooms, life is a vibrant adventure.
+            </p>
+            <p>
+                Here's to many more birthdays, many more seasons of growth, and a love that shines as brightly
+                as a field of sunflowers under a summer sky.
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p class="final-message">Happy Birthday, my amazing Amanda! <span class="heart">🌻</span></p>
+            <p style="margin-top: 15px;">With all my love, now and forever,</p>
+            <p class="script-font" style="font-size: 2.5em; margin-top:5px;">Josh-Bisquits</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple scroll animation
+        const elementsToObserve = document.querySelectorAll('header.hero, section, footer');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.05 });
+
+        elementsToObserve.forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+
+</body>
+
+</html>
